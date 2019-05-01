@@ -35,25 +35,25 @@ Also note that the macro directive does NOT take note of any scopes, so they alw
 There is also "#localmacro". The only difference between '#localmacro' and '#macro' is that '#macro' counts for the entire Lua state, and '#localmacro' only for the chunk in which they are defined. They do NOT take note of scopes, only of chunks.
 
 ~~~
--- chunk demo
+// chunk demo
 #macro HW "Hello World"
 var H = NIL.Load([[#localmacro HW "Hallo Welt"
 print(HW)
 ]])
 print(HW)
--- output
+// output
 Hallo Welt
 Hello World
 ~~~
 
 ~~~
--- Scopes are ignored
+// Scopes are ignored
 for a=1,5 do
     #localmacro HW "Hello World"
     print(" In scope:"..HW)
 end
 print("Out scope:"..HW)
--- output
+// output
  In scope:Hello World
  In scope:Hello World
  In scope:Hello World
@@ -74,9 +74,9 @@ In case of 'conflicts' between macros, please take the following in mind
 #macro World Earth
 #macro Hi Yo Ape
 #macro Ape Monkey
-print("Hello") -- output: Hello Earth
-print("Hi") -- output: Yo Ape
--- Can you figure out why the outcome is not what you may expect?
+print("Hello") // output: Hello Earth
+print("Hi") // output: Yo Ape
+// Can you figure out why the outcome is not what you may expect?
 ~~~
 
 
