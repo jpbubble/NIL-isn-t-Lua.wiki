@@ -13,5 +13,4 @@ Code | Explanation
 NC | Chopping. NIL chops the code up in little pieces to get a good view on what you wrote, and it this chopped code will later be fully parsed out. 
 NT | Translation. Error happened during the actual translation
 NL | Loading. This error popped up while NIL was including external files in order to operate.
-NI | Internal error. These kinds of errors should never be possible unless a bug is at work. Should you ever get an error with the "NI" code as prefix, check the issue tracker to see if it's been reported already, and if not, 
-report it!
+NI | Internal error. These kinds of errors should never be possible unless a bug is at work. Should you ever get an error with the "NI" code as prefix, check the issue tracker to see if it's been reported already, and if not, report it!
