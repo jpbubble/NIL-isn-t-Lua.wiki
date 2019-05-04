@@ -167,5 +167,36 @@ TRO.a = 3 // all fine!
 TRO.b = 4 // causes an error!
 ~~~
 
+# Private and public elements of classes
+
+By default all elements of a class are public, and thus freely accessible, however you may not always want that.
+Private elements are only accessible from within methods, but not by the scope outside the class.
+
+There are two ways to define a private. Either by prefixing the element's name with an underscore, or with the keyword private
+
+~~~pascal
+
+class ClassWithPrivates
+  
+      int publicint = 10
+      int _privateint1 = 20
+      private int privateint2 = 39
+
+      void expose()
+        // Called from within a method, so no issues here!
+        print(self.publicint,self._privateint1,self.privateint2)
+      end
+
+end
+
+var CWP
+CWP = ClassWithPrivates()
+CWP.expose() // Works, privates only accessed by the method
+
+print(CWP.publicint) // Works, this one is public
+print(CWP._privateint1) // Error! Underscore, thus private!
+print(CWP.privateint2) // Error! Explicitly declared as private, this private!
+~~~
+
 
 
