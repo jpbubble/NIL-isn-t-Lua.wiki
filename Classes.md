@@ -66,4 +66,28 @@ What should be noted is that "self" is always required inside a method (unlike m
 
 # Static fields
 
-I will into the deep of this later.
+Static fields share their value with all variables of the same class. 
+~~~VB
+class Test
+    int a 
+    static int b
+end
+
+Test T1 = Test.NEW()
+Test T2 = Test.NEW()
+t1.a=1
+t2.b=2
+t2.a=3
+t2.b=4
+print(t1.a,t1.b) // output: 1 4
+~~~
+
+Now in the example above you can also do this
+~~~Lua
+print(Test.b) // output: 4
+~~~
+
+
+
+
+
