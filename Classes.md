@@ -87,7 +87,85 @@ Now in the example above you can also do this
 print(Test.b) // output: 4
 ~~~
 
+# Static functions/methods
 
+Yes, this works too! Contrary to normal methods, they will not have the variable 'self' at their disposal and they can be called from both class variables as from the classes themselves.
+
+~~~VB
+class StFunc
+    static void MyFunc(string hello)
+        print(self) // does work, but will output 'nil'
+        print(hello)
+    end
+ 
+    void MyMethod(string hello)
+        print(self) // does work, now outputs the class var's reference
+        print(hello)
+    end
+end
+
+StFunc.MyFunc("Yo!")
+StFunc F
+F = StFunc.NEW()
+F.MyFunc("Hi")
+F.MyMethod("Hello")
+~~~
+Output:
+~~~
+nil
+Yo!
+nil
+Hi
+<whatever Lua uses for reference data>
+Hello
+~~~
+
+# Constructors
+
+Yes, NIL has support for constructors. Please note, NIL is not as sophisticated as C++ or C# on this one, so overloading is not supported (Lua simply won't allow that), but it's dead easy. Just declare a non-static void method called "CONSTRUCTOR", and the best part is, it does allow parameters too.
+
+~~~VB
+class Demo
+
+     string myvar
+
+     void CONSTRUCTOR(string something)
+            self.myvar = something
+            print("Hey you created a class! Cool!")
+     end
+end
+
+Demo D
+D = Demo.NEW("Jeroen")
+print(D.myvar)
+~~~
+Output:
+~~~
+Hey you created a class! Cool!
+Jeroen
+~~~
+
+# Read-Only field variables
+
+These can be declared by putting the keyword 'readonly' prior to the variable declaration, and then a field variable can only be defined in the class declaration itself, or during while the CONSTRUCTOR is running during class creation (please note, although it's technically possible to call a constructor method after creation too, readonly fields are then not assignable anymore).
+
+~~~VB
+class TestReadOnly
+     int a
+     readonly int b
+
+     void CONSTRUCTOR(a,b)
+        self.a = a
+        self.b = b // legal now, since we are in the constructor stage.
+     end
+end
+
+TestReadOnly TRO
+TRO = TestReadOnly.NEW(1,2)
+print(TRO.a,TRO.b) // outputs: 1  2
+TRO.a = 3 // all fine!
+TRO.b = 4 // causes an error!
+~~~
 
 
 
