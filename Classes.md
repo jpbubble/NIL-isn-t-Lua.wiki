@@ -149,7 +149,7 @@ Jeroen
 
 These can be declared by putting the keyword 'readonly' prior to the variable declaration, and then a field variable can only be defined in the class declaration itself, or during while the CONSTRUCTOR is running during class creation (please note, although it's technically possible to call a constructor method after creation too, readonly fields are then not assignable anymore).
 
-~~~VB
+~~~Pascal
 class TestReadOnly
      int a
      readonly int b
