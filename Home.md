@@ -8,7 +8,7 @@ In the past I had to cancel some projects due to this kind of trouble.
 
 ## Introducing NIL
 
-NIL is a pro-processor, completely written in Lua, transcompiling it's own NIL language to Lua. It works run-time, so you don't have to pre-translate your scripts. Let NIL do its magic, and you get a fully working Lua script, and the best part is that Lua can interface easily with NIL and vice versa. A function set up in NIL can be called by Lua, and vice versa. NIL also comes with a 'class' interface, although creating the class itself can be quite hard to do in Lua (so I recommend to do that in NIL only), once created Lua can use the class just as easily and NIL can.
+NIL is a pre-processor, completely written in Lua, transcompiling it's own NIL language to Lua. It works run-time, so you don't have to pre-translate your scripts. Let NIL do its magic, and you get a fully working Lua script, and the best part is that Lua can interface easily with NIL and vice versa. A function set up in NIL can be called by Lua, and vice versa. NIL also comes with a 'class' interface, although creating the class itself can be quite hard to do in Lua (so I recommend to do that in NIL only), once created Lua can use the class just as easily and NIL can.
 
 NIL also supports a simple macro feature allowing to work with 'constants' in stead of having to rely on 'risky' variables or "magic numbers". 
 
