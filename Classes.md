@@ -198,5 +198,38 @@ print(CWP._privateint1) // Error! Underscore, thus private!
 print(CWP.privateint2) // Error! Explicitly declared as private, this private!
 ~~~
 
+# "get" and "set" 
+
+NIL has these two keywords to create "properties" or variables that are actually methods, but disguised as variables.
+get and set can be put in a variable declaration turning them into 'properties' and the next lines can just be handled like a regular method.
+
+~~~
+class prop_class
+
+    get int myprop
+         return 5
+    end
+
+    set int myprop
+        if value~=5
+           print("You thought you could set the value to "..value..", eh! Bad luck, I'll keep it at 5")
+        end
+    end
+
+end
+
+var p
+p = prop_class.NEW()
+p.myprop = 7 // output: "You thought you could set the value to 7, eh! Bad luck, I'll keep it at 5"
+print(p.myprop) // output: 5
+~~~
+
+"set int myprop" could basically be seen as "void myprop(int value)" difference is that value is now defined by the = symbol and not by (). "get int myprop" can be seen as "int myprop()". Also the ability to use "self" within these properties will depend whether these properties are "static" or not.
+
+
+# One final note about classes
+
+Classes are one of the very few things in NIL in which NIL linked some of its own code into the translation of your script in stead of pure Lua. For line numbers shown in errors and tracebacks that shouldn't matter as this code is not put in the translation itself. Only a function linking to that. This was unavoidable as Lua would otherwise not support classes the way NIL provides the functionality. This does mean that classes can cause slowdown compared to 'pure Lua'. Nothing serious, but still. Under normal usage nobody should notice, but if speed is your first concern, and every nanosecond counts (in that case you shouldn't be using Lua at all, though) one should be careful with them. 
+A good tip in general "var" is always faster than any other datatype (not counting 'void'). Particularly in classes this can be a way to speed things up, a little. 
 
 
