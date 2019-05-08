@@ -1,3 +1,5 @@
+![NIL isn't Lua](https://raw.githubusercontent.com/jpbubble/NIL-isn-t-Lua/master/NIL.png)
+
 # Welcome to the NIL-isn-t-Lua wiki!
 
 Lua is a fantastic scripting language. Simple syntax, lightweight, fast, and very quickly for a programmer to write code in. Now Lua was originally only for config and later for small addons. The language was never worked out for very large and complex projects, but the language is being used for that more and more, and then you can get some issues.
