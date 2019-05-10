@@ -227,6 +227,31 @@ print(p.myprop) // output: 5
 "set int myprop" could basically be seen as "void myprop(int value)" difference is that value is now defined by the = symbol and not by (). "get int myprop" can be seen as "int myprop()". Also the ability to use "self" within these properties will depend whether these properties are "static" or not.
 
 
+# Destructors
+
+Another important thing about classes are destructors. Like constructors are called when memory is being allocated for a new class variable, destructors are called on the moment they are wiped from the memory. Lua uses a garbage collecting system. All data memory allocated by Lua will automatically be released whenever no variables or anything are assigned to that memory anymore. However, this only goes for data allocated by Lua itself, and not for the data underlying APIs called by Lua have created and managed. And sometimes you do want that stuff to be released as well or memory leaks can be inevitable. Destructors will help you to make that happen. Now creating destructors is as easy as constructors.
+
+~~~VB
+class MyClass
+
+    void CONSTRUCTOR()
+        print("Yo, guys! I've been created!"
+    end
+
+    void DESTRUCTOR()
+        print("OH NO! I've been destroyed!")
+    end
+
+end
+~~~
+A few notes about destructors
+- There is no telling when the destructor is being called. Lua does not release the memory immediately, but at the time it deems appropriate. This is done for performance reasons, as your program would otherwise slow down. The destructor is not called until Lua has really decided the time is right to clean your trash up.
+- The DESTRUCTOR method must be a non-static void.
+- You can declare parameters to a DESTRUCTOR, but they will all be ignored, so save yourself the trouble.
+- The keyword "private" has no effect at all on a DESTRUCTOR when it comes to garbage collection. You may want to set it to private to prevent it from being called directly causing a big mess in the process.
+- Of course DESTRUCTORS have access to the "self" variable. Should go without saying, but I'll just say it again to prevent confusion.
+
+
 # One final note about classes
 
 Classes are one of the very few things in NIL in which NIL linked some of its own code into the translation of your script in stead of pure Lua. For line numbers shown in errors and tracebacks that shouldn't matter as this code is not put in the translation itself. Only a function linking to that. This was unavoidable as Lua would otherwise not support classes the way NIL provides the functionality. This does mean that classes can cause slowdown compared to 'pure Lua'. Nothing serious, but still. Under normal usage nobody should notice, but if speed is your first concern, and every nanosecond counts (in that case you shouldn't be using Lua at all, though) one should be careful with them. 
