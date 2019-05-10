@@ -235,7 +235,7 @@ Another important thing about classes are destructors. Like constructors are cal
 class MyClass
 
     void CONSTRUCTOR()
-        print("Yo, guys! I've been created!"
+        print("Yo, guys! I've been created!")
     end
 
     void DESTRUCTOR()
