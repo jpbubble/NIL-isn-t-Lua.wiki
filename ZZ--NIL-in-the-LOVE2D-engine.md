@@ -51,4 +51,4 @@ MyModule = load("return require 'MyModule'")
 ~~~
 I believe that the Lua version in LOVE needs the "load" function and that some older versions of Lua use "loadstring", but I'll need to check in LOVE once more, as it's really been awhile since I used either routine in LOVE last.
 
-And this too should work in all engines using LOVE.
+And this too should work in all engines using Lua.
