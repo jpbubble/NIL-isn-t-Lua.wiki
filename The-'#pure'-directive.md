@@ -27,6 +27,17 @@ void WontWork()
   print(a)
 end
 ~~~
+But this will
+~~~
+void WontWork()
+  int a=1
+  #pure
+  print(a)
+  #endpure
+end
+~~~
+
+
 There is no way NIL can know that you declared a local within the #pure block. Even globals created in pure-blocks cannot be read, as NIL can only update its globals list when the translation has been completed and been compiled by Lua, and all what #pure does is just copy the lines into the translation, but that does not complete it. 
 
 
