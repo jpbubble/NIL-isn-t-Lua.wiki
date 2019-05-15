@@ -29,7 +29,7 @@ end
 ~~~
 But this will
 ~~~
-void WontWork()
+void WillWork()
   int a=1
   #pure
   print(a)
