@@ -1,7 +1,7 @@
 Yes, folks, unlike Lua, NIL DOES support a switch statement. And it's quite easy to use.
 
 
-~~~C
+~~~BlitzMax
 for i=1,12
 	// single case
 	switch i
