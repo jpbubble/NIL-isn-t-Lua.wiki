@@ -33,11 +33,11 @@ delegate b
 b = boolean()
     return true
 end
-print(b) // 'true'
+print(b()) // 'true'
 b = boolean()
     return false
 end
-print(b) // 'false'
+print(b()) // 'false'
 ~~~
 
 
