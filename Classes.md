@@ -14,17 +14,17 @@ MyClass kid1
 MyClass kid2
 MyClass kid3
 
-kid = MyClass.NEW()
+kid = MyClass()
 kid1.name="John"
 kid1.age=4
 kid1.gender="boy"
 
-kid2 = MyClass.NEW()
+kid2 = MyClass()
 kid2.name="Cynthia"
 kid2.age=5
 kid2.gender="girl"
 
-kid3 = MyClass.NEW()
+kid3 = MyClass()
 kid3.name="William"
 kid3.age=6
 kid3.gender="boy"
@@ -55,7 +55,7 @@ class MyClass
 end
 
 MyClass n
-n = MyClass.NEW()
+n = MyClass()
 for i = 1,10 do
     n.add(1)
     print(n.a)
@@ -73,8 +73,8 @@ class Test
     static int b
 end
 
-Test T1 = Test.NEW()
-Test T2 = Test.NEW()
+Test T1 = Test()
+Test T2 = Test()
 t1.a=1
 t2.b=2
 t2.a=3
@@ -106,7 +106,7 @@ end
 
 StFunc.MyFunc("Yo!")
 StFunc F
-F = StFunc.NEW()
+F = StFunc()
 F.MyFunc("Hi")
 F.MyMethod("Hello")
 ~~~
@@ -136,7 +136,7 @@ class Demo
 end
 
 Demo D
-D = Demo.NEW("Jeroen")
+D = Demo("Jeroen")
 print(D.myvar)
 ~~~
 Output:
@@ -161,7 +161,7 @@ class TestReadOnly
 end
 
 TestReadOnly TRO
-TRO = TestReadOnly.NEW(1,2)
+TRO = TestReadOnly(1,2)
 print(TRO.a,TRO.b) // outputs: 1  2
 TRO.a = 3 // all fine!
 TRO.b = 4 // causes an error!
@@ -219,13 +219,26 @@ class prop_class
 end
 
 var p
-p = prop_class.NEW()
+p = prop_class()
 p.myprop = 7 // output: "You thought you could set the value to 7, eh! Bad luck, I'll keep it at 5"
 print(p.myprop) // output: 5
 ~~~
 
 "set int myprop" could basically be seen as "void myprop(int value)" difference is that value is now defined by the = symbol and not by (). "get int myprop" can be seen as "int myprop()". Also the ability to use "self" within these properties will depend whether these properties are "static" or not.
 
+
+# .NEW() static method notice
+
+In NIL versions older than 19.07.13 you were required to create new classes with the .NEW() method like this:
+~~~Lua
+a = MyClass.NEW()
+~~~
+From version 19.07.13 you have to do it like this:
+~~~Lua
+a = MyClass()
+~~~
+
+The .NEW() method still works, but has been deprecated since version 19.07.13, and may even be removed in version 21.xx.xx or later. Some of my older code may still contain .NEW() and that's why it's still there, but the usage of .NEW() is highly discouraged.
 
 # Destructors
 
