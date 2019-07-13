@@ -14,17 +14,17 @@ MyClass kid1
 MyClass kid2
 MyClass kid3
 
-kid = MyClass()
+kid = new MyClass
 kid1.name="John"
 kid1.age=4
 kid1.gender="boy"
 
-kid2 = MyClass()
+kid2 = new MyClass
 kid2.name="Cynthia"
 kid2.age=5
 kid2.gender="girl"
 
-kid3 = MyClass()
+kid3 = new MyClass
 kid3.name="William"
 kid3.age=6
 kid3.gender="boy"
@@ -55,7 +55,7 @@ class MyClass
 end
 
 MyClass n
-n = MyClass()
+n = new MyClass
 for i = 1,10 do
     n.add(1)
     print(n.a)
@@ -73,8 +73,8 @@ class Test
     static int b
 end
 
-Test T1 = Test()
-Test T2 = Test()
+Test T1 = new Test
+Test T2 = new Test
 t1.a=1
 t2.b=2
 t2.a=3
@@ -106,7 +106,7 @@ end
 
 StFunc.MyFunc("Yo!")
 StFunc F
-F = StFunc()
+F = new StFunc
 F.MyFunc("Hi")
 F.MyMethod("Hello")
 ~~~
@@ -136,7 +136,7 @@ class Demo
 end
 
 Demo D
-D = Demo("Jeroen")
+D = new Demo("Jeroen")
 print(D.myvar)
 ~~~
 Output:
@@ -161,7 +161,7 @@ class TestReadOnly
 end
 
 TestReadOnly TRO
-TRO = TestReadOnly(1,2)
+TRO = new TestReadOnly(1,2)
 print(TRO.a,TRO.b) // outputs: 1  2
 TRO.a = 3 // all fine!
 TRO.b = 4 // causes an error!
@@ -190,7 +190,7 @@ class ClassWithPrivates
 end
 
 var CWP
-CWP = ClassWithPrivates()
+CWP = new ClassWithPrivates
 CWP.expose() // Works, privates only accessed by the method
 
 print(CWP.publicint) // Works, this one is public
@@ -235,10 +235,50 @@ a = MyClass.NEW()
 ~~~
 From version 19.07.13 you have to do it like this:
 ~~~Lua
-a = MyClass()
+a = new MyClass
 ~~~
 
 The .NEW() method still works, but has been deprecated since version 19.07.13, and may even be removed in version 21.xx.xx or later. Some of my older code may still contain .NEW() and that's why it's still there, but the usage of .NEW() is highly discouraged.
+
+# () with 'new' or not
+
+That depends... if you have a CONSTRUCTOR that doesn't take any arguments then () is optional so these will both work!
+~~~C#
+a = new MyClass
+b = new MyClass()
+~~~
+When the CONSTRUCTOR *does* take arguments then the () are required.
+
+# Using NIL classes in 'pure' Lua
+
+Yes, that is entirely possible. Of course, creating and defining the class itself must be done in NIL, but once created pure Lua will be able to handle the entire class as it should, the only difference is that the keyword 'new' cannot be used anymore and that () will be required when creating a new entry.
+
+### myclass.nil:
+~~~VB
+class myclass
+    int a
+    int b
+    int c
+    void CONTRUCTOR(aa,ba,ca)
+      self.a=aa or 0
+      self.b=ba or 0
+      self.c=ca or 0
+    end
+end
+~~~ 
+### myclasstest.lua
+~~~lua
+NIL.Use("myclass")
+test1 = myclass() -- no parameters
+test2 = myclass(10,20,30) -- parameters
+print(test1.a,test1.b,test1.c) -- outputs  0  0  0
+print(test2.a,test2.b,test2.c) -- outputs 10 20 30
+~~~
+
+### Why is "new" required in NIL and not in Lua?
+
+First of all Lua doesn't have support for the "new" keyword. Second just typing a class name, like you can do in Lua would in NIL create a delegate function which is in pure Lua only possible by using the "function" keyword. The "new" keyword gets that conflict away from NIL, that's all.
+
 
 # Destructors
 
