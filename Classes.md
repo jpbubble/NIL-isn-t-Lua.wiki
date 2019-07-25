@@ -305,6 +305,27 @@ A few notes about destructors
 - Of course DESTRUCTORS have access to the "self" variable. Should go without saying, but I'll just say it again to prevent confusion.
 
 
+# An important note about "self"
+
+Right now you are always obligated to prefix members of classes with "self" when you call them in any way from the class itself. That was because it was a bit hard on me to make that done automatically, like in many class based languages, such as C# (where "this" is the equivalent of "self", but it's not required all the time). However I cannot rule out this will happen in the future and then your code can really do odd things when you do this:
+
+~~~VB
+int h = 4
+
+class MyClass
+   int h = 5
+   void sh()
+      print(h)
+   end
+end
+var mc
+mc = new MyClass()
+mc.sh()
+~~~
+In the current versions of NIL, this will show '4', since it will take the 'h' variable from the ground scope, however if I manage to make 'self' no longer required in classes it will show '5' as that is then the value to follow. If you wanna prevent bugs with future versions, I recommend you not to do what I did in the example above.
+
+
+
 # One final note about classes
 
 Classes are one of the very few things in NIL in which NIL linked some of its own code into the translation of your script in stead of pure Lua. For line numbers shown in errors and tracebacks that shouldn't matter as this code is not put in the translation itself. Only a function linking to that. This was unavoidable as Lua would otherwise not support classes the way NIL provides the functionality. This does mean that classes can cause slowdown compared to 'pure Lua'. Nothing serious, but still. Under normal usage nobody should notice, but if speed is your first concern, and every nanosecond counts (in that case you shouldn't be using Lua at all, though) one should be careful with them. 
