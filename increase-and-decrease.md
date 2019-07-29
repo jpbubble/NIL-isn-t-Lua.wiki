@@ -25,3 +25,7 @@ Unlike C, you cannot put these anywhere you want. NIL will require the entire li
 And even more importantly DON'T PUT COMMENTS IN THESE LINES OR YOUR TRANSLATION WILL BE MESSED UP!
 
 So if you still need to increment in the middle of a line, you'll still have to rely on the classic "a = a + 1" kind of syntax.
+
+
+===
+NOTE: There is no variant to += or -= or stuff like that. I am still investigating if I can do that, though.
