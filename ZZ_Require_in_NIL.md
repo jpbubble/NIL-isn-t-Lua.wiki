@@ -1,3 +1,11 @@
+# NOTE!
+
+As of version 12.08.26, NIL supports the "#require" directive which works similar as "#use" only then with the Lua "require" instruction. Use that in stead if you can. The chapter about "#use" contains more information.
+
+This document may be removed soon!
+
+====
+
 In Lua it's common when you use 3rd party content to use "require" for that like this:
 ~~~Lua
 MyModule = require "MyModule"
