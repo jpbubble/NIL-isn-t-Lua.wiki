@@ -37,3 +37,14 @@ This can be either a table or a class in which two elements must be present as f
 
 Setting this up properly will enable NIL to work properly in the settings of your engine.
 When you plan to use the BUBBLE engine, you don't have to worry about this, as in BUBBLE this will have been set by default to work the way BUBBLE wishes it.
+
+# The "#require" directive
+
+From version 19.08.26 onward, NIL supports "#require". In terms of translation its usage is roughly the same as "#use" also supporting the "#localrequire" and "#globalrequire" variants. Some important notes are however to be taken in order!
+- The files/modules imported with "#require" must be formulated as Lua would do in a regular "require" request, so using periods for folder splitting and so on. Best is to look up in the Lua documentation how the "require" command works there to get the good picture.
+- Contrary to "#use", the "#require" directive will NOT call NIL at all, and leave everything to Lua. That being said you can never use "#require" to import a NIL script (at least not directly). You can only use to to import modules written in pure Lua code, or libraries that have been included with the underlying engine.
+- And the support machine language libraries included in the engine is precisely the reason why "#require" was included into NIL, since "#use" can't handle those. 
+- Why use _#require "mymodule"_ and not _mymodule = require "mymodule"_? Because when you do it the latter way NIL won't know the stuff inside the module, that's why. If the module is written with 'clean' code meaning that everything was put in one big (local) table which the module returned properly, then there should be no issue, as the variable you required your stuff in had to be declared anyway before you did your require request and the fields/members/methods/whatever would then be handled by Lua accordingly without NIL interfering. If 'require' caused some (important) globals to be created, NIL would not know about it if use "require" the classic way, but when using #require it will. Also #require takes away to trouble of having to declare an extra variable, as this would happen automatically.
+- Just like #use, #require does support "as" allowing you to type _#require "mymodule" as mymod_ causing all content to be assigned to mymod and not to mymodule (as would normally happen).
+- This should go without saying, but #require also has no support for .nlb folders (duh!)
+- Now my advice would still be to avoid using "#require" and to use "#use" in stead whenever possible, but if a library/unit/module/whatever can only be called by the 'require' instruction for whatever reason, now you got your official support for it!
