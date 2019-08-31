@@ -29,7 +29,7 @@ void Test()
     int nonstatcount = 0
     statcount++
     nonstatcount++
-    print(statcount,nonstatcount);
+    print(statcount,nonstatcount)
 end
 
 
