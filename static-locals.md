@@ -23,7 +23,7 @@ int main(){
 If you write and compile this in C, you will see two columns of numbers. The left one counts up, and the right one always displays 1. Because non-static locals always reset when a new function call instance starts, while statics do not.
 
 This is now also possible in NIL
-~~~C
+~~~
 void Test()
     static int statcount = 0
     int nonstatcount = 0
