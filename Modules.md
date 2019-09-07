@@ -27,5 +27,7 @@ M = MyMod.NEW()
 M.Hello()
 ~~~
 
-Now I must note that multiple modules are possible, however they are declared locally and returned in the same order as they are declared, also meaning that when you use #use you'll only get the first module declared. Of course both in Lua as in NIL you can do "mod1,mod2,mod3=NIL.Use("MyModules")"
-It's overall best to only create one module per file.
+
+NOTES:
+- In the original design multiple modules in a NIL file were supposed to be possible. This has been scrapped due to bugs and other issues.
+- When a module ends it will immediately be returned, meaning that if a module has its own classes and variables and stuff outside the module class, it must be declared first and the module itself must always be last.
