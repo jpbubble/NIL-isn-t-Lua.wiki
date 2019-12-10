@@ -37,3 +37,6 @@ This will
 ~~~
 
 Using the C syntax is a longer term desire, and if implemented the current setup may be 'soft-deprecated' (although the deprecation period may be pretty long, and for backward compatibility reasons even be 'eternal'). Also if used on undeclared variables the system still tries to work this out, and it goes without saying that 'nil' values are not allowed to work out this way.
+
+## NOTICE:
+This only works if NIL has been ported as "NIL"... if you write 'NNN = require "NIL"' then it won't work.
